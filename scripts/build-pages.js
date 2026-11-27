@@ -66,7 +66,7 @@ const wa = txt => 'https://wa.me/' + NEG.whatsapp + '?text=' + encodeURIComponen
 
 /* ogType: solo los tips son articles. Una pagina de servicio anunciada como article
    contradice al tipo Service del JSON-LD de esa misma pagina. */
-function headBase({ title, meta, h1, url, ld, ogType = 'website' }) {
+function headBase({ title, meta, h1, url, ld, ogType = 'website', ogImage = NEG.ogImage }) {
   return `  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Mismo arranque de tema que index.html: data-theme="light" es solo el valor previo. -->
@@ -85,13 +85,13 @@ function headBase({ title, meta, h1, url, ld, ogType = 'website' }) {
   <meta property="og:url" content="${url}">
   <meta property="og:locale" content="es_CO">
   <meta property="og:site_name" content="${esc(NEG.nombre)}">
-  <meta property="og:image" content="${NEG.ogImage}">
+  <meta property="og:image" content="${ogImage}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(h1)}">
   <meta name="twitter:description" content="${esc(meta)}">
-  <meta name="twitter:image" content="${NEG.ogImage}">
+  <meta name="twitter:image" content="${ogImage}">
 
   <link rel="canonical" href="${url}" />
   <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
@@ -727,7 +727,7 @@ function appPage() {
 <!-- Generado por scripts/build-pages.js a partir de scripts/app-saldo-content.js. No editar a mano. -->
 <html lang="es" data-theme="light">
 <head>
-${headBase({ title: APP.title, meta: APP.meta, h1: APP.h1, url: urlApp, ld: appLd() })}
+${headBase({ title: APP.title, meta: APP.meta, h1: APP.h1, url: urlApp, ld: appLd(), ogImage: NEG.url + '/img/apps/saldo-og.jpg' })}
 </head>
 <body class="svc-page-body">
 ${header()}
