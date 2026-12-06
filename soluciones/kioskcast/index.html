@@ -63,7 +63,7 @@
         <nav class="nav" id="nav" aria-label="Navegación principal">
           <a href="/#servicios">Servicios</a>
           <a href="/#nosotros">Nosotros</a>
-          <a href="/#fundador">Fundador</a>
+          <a href="/#fundador">Fundadores</a>
           <a href="/tips/">Tips</a>
           <a href="/#apps">Apps</a>
           <a href="/apps/saldo/">App Saldo</a>
@@ -103,6 +103,7 @@
         <p class="svc-hero__lead">No es una aplicación descargada de una tienda ni un servicio en la nube con suscripción mensual. El software es de desarrollo propio, se instala en tu propia red y opera sin salida a internet: el panel de control se ejecuta en un equipo dentro del local y las pantallas se vinculan automáticamente. Si falla el proveedor de internet, las pantallas continúan emitiendo el último contenido cargado. La implementación se realiza en Barranquilla, Soledad y Puerto Colombia: el equipo se desplaza al local, deja el hub en operación y capacita al personal.</p>
         <div class="svc-hero__actions">
           <a class="btn btn--accent btn--lg" href="https://wa.me/573158505020?text=Hola%2C%20me%20interesa%20KioskCast%20para%20las%20pantallas%20de%20mi%20negocio" target="_blank" rel="noopener"><svg class="hic" aria-hidden="true"><use href="/img/heroicons.svg#h-chat-bubble-left-right"/></svg> Pedir por WhatsApp</a>
+          <a class="btn btn--ghost btn--lg" href="https://drive.google.com/drive/folders/11myh-gjrJqMo6c8hsKU5Z25_ELr3dlQP?usp=sharing" target="_blank" rel="noopener"><svg class="hic" aria-hidden="true"><use href="/img/heroicons.svg#h-folder"/></svg> Descargar KioskCast</a>
           <a class="btn btn--ghost btn--lg" href="/servicios/soporte-tecnico-empresarial-barranquilla/">Ver el servicio de implementación</a>
         </div>
         <ul class="svc-facts">
@@ -187,6 +188,19 @@
       </section>
 
       <section class="svc-block">
+        <h2 class="section-title section-title--left">Descargas</h2>
+        <p class="tip-prose">El software se entrega en dos piezas: el instalador del hub para Windows y la aplicación que se instala en cada televisor. Cada archivo publicado se identifica con su versión y, en el caso del instalador, con su huella SHA-256 dentro del archivo de verificación incluido en la carpeta.</p>
+        <ul class="sol-downloads">
+          <li><span class="sol-downloads__icon" aria-hidden="true"><svg class="hic" aria-hidden="true"><use href="/img/heroicons.svg#h-computer-desktop"/></svg></span><div class="sol-downloads__body"><h3>Instalador del hub (Windows)</h3><p class="sol-downloads__meta">KioskCast-Setup.exe · 26,4 MB · versión 2.17.0</p><p class="sol-downloads__d">Instala el hub como servicio de Windows: panel web, API REST, WebSocket y descubrimiento por UDP en los puertos 8421 y 8422.</p></div></li>
+          <li><span class="sol-downloads__icon" aria-hidden="true"><svg class="hic" aria-hidden="true"><use href="/img/heroicons.svg#h-device-phone-mobile"/></svg></span><div class="sol-downloads__body"><h3>Aplicación del televisor (APK)</h3><p class="sol-downloads__meta">kioskcast-tv-2.17-release.apk · 4,4 MB · Android 8.0 o superior</p><p class="sol-downloads__d">Se instala en cada televisor Android: reproduce en bucle, mantiene la caché local y se conecta al hub mediante WebSocket.</p></div></li>
+        </ul>
+        <div class="sol-downloads__cta">
+          <a class="btn btn--accent btn--lg" href="https://drive.google.com/drive/folders/11myh-gjrJqMo6c8hsKU5Z25_ELr3dlQP?usp=sharing" target="_blank" rel="noopener"><svg class="hic" aria-hidden="true"><use href="/img/heroicons.svg#h-folder"/></svg> Abrir carpeta de descargas</a>
+        </div>
+        <p class="tip-prose sol-downloads__nota">La descarga no reemplaza la implementación: revisar el local, fijar el modo kiosco en cada televisor y capacitar al personal sigue a cargo de Servitecbaq en Barranquilla, Soledad y Puerto Colombia.</p>
+      </section>
+
+      <section class="svc-block">
         <h2 class="section-title section-title--left">Cómo lo implementamos</h2>
         <ol class="svc-steps">
           <li><span class="svc-steps__n" aria-hidden="true">01</span><div><h3>Definimos las pantallas necesarias</h3><p>Ubicación, cantidad, contenido previsto y televisores o monitores disponibles. En muchos casos el equipo ya instalado es suficiente.</p></div></li>
@@ -200,6 +214,7 @@
         <h2 class="section-title section-title--left">Ficha técnica</h2>
         <ul class="svc-facts svc-facts--sol">
           <li><span class="svc-facts__k">Versión publicada del APK</span>2.17 (code 21)</li>
+          <li><span class="svc-facts__k">Versión publicada del hub</span>2.17.0 (instalador de Windows)</li>
           <li><span class="svc-facts__k">Android mínimo</span>8.0 (API 26)</li>
           <li><span class="svc-facts__k">Puertos</span>8421 para API y panel · 8422/UDP para el descubrimiento</li>
           <li><span class="svc-facts__k">Capacidad de la API</span>26 endpoints REST y canal WebSocket</li>
@@ -207,7 +222,7 @@
           <li><span class="svc-facts__k">Archivo máximo por subida</span>2 GB</li>
           <li><span class="svc-facts__k">Requisitos del hub</span>Node.js 18 o superior, en el mismo equipo que la red del local</li>
           <li><span class="svc-facts__k">Idioma del panel y de la aplicación</span>Español</li>
-          <li><span class="svc-facts__k">Distribución</span>Entrega directa: instalación y alta de las pantallas a cargo de Servitecbaq</li>
+          <li><span class="svc-facts__k">Distribución</span>Descarga pública del instalador y de la APK · instalación y alta de las pantallas a cargo de Servitecbaq</li>
           <li><span class="svc-facts__k">Zona de implementación</span>Barranquilla, Soledad y Puerto Colombia</li>
           <li><span class="svc-facts__k">Autor</span>Servitecbaq, Barranquilla</li>
         </ul>
@@ -291,7 +306,7 @@
           <h3>Empresa</h3>
           <ul>
             <li><a href="/#nosotros">Nosotros</a></li>
-            <li><a href="/#fundador">Fundador</a></li>
+            <li><a href="/#fundador">Fundadores</a></li>
             <li><a href="/tips/">Tips</a></li>
             <li><a href="/#apps">Aplicativos</a></li>
             <li><a href="/apps/saldo/">App Saldo</a></li>

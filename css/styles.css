@@ -1479,6 +1479,8 @@ body:not(.cursor-ready) .bento { cursor: pointer; }
   gap: var(--s-12);
   align-items: start;
 }
+/* Separación entre la tarjeta del fundador y la del cofundador */
+.founder-split + .founder-split { margin-top: var(--s-12); }
 /* La columna lateral lleva la foto y debajo el boton: la info de la derecha es mas
    larga, y asi las dos columnas terminan casi a la misma altura. */
 .founder-split__side { display: flex; flex-direction: column; gap: var(--s-4); }

@@ -154,6 +154,25 @@
 .sol-part h3 { margin: 0 0 var(--s-2); font-size: var(--tx-base); font-weight: 600; }
 .sol-part p { margin: 0; font-size: var(--tx-sm); line-height: 1.6; color: var(--fg-muted); }
 
+/* Descargas: los dos artefactos y un único acceso a la carpeta pública. */
+.sol-downloads { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.sol-downloads li {
+  display: flex; gap: var(--s-4); align-items: flex-start;
+  padding: var(--s-6);
+  background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+}
+.sol-downloads__icon { color: var(--accent-ink); font-size: 24px; flex-shrink: 0; }
+.sol-downloads__icon .hic { width: 1em; height: 1em; }
+.sol-downloads__body { min-width: 0; }
+.sol-downloads h3 { margin: 0 0 var(--s-1); font-size: var(--tx-base); font-weight: 600; }
+.sol-downloads__meta { margin: 0 0 var(--s-2); font-family: var(--font-mono); font-size: var(--tx-xs); color: var(--brand); }
+/* En oscuro --brand es claro y sobre la tarjeta queda bajo de contraste. */
+[data-theme="dark"] .sol-downloads__meta { color: var(--fg-muted); }
+.sol-downloads__d { margin: 0; font-size: var(--tx-sm); line-height: 1.6; color: var(--fg-muted); }
+.sol-downloads__cta { margin-top: var(--s-5); }
+.sol-downloads__nota { margin-top: var(--s-4); font-size: var(--tx-sm); }
+
 /* La ficha técnica son datos, no promesas: se lee como una tabla, sin viñetas de adorno. */
 .svc-facts--sol { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 

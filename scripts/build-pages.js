@@ -148,7 +148,7 @@ function head(s) {
 }
 
 function header() {
-  const nav = [['Servicios', '/#servicios'], ['Nosotros', '/#nosotros'], ['Fundador', '/#fundador'], ['Tips', '/tips/'], ['Apps', '/#apps'], ['App Saldo', '/apps/saldo/'], ['Soluciones', '/soluciones/'], ['FAQ', '/#faq'], ['Reseñas', '/#resenas'], ['Contacto', '/#contacto']];
+  const nav = [['Servicios', '/#servicios'], ['Nosotros', '/#nosotros'], ['Fundadores', '/#fundador'], ['Tips', '/tips/'], ['Apps', '/#apps'], ['App Saldo', '/apps/saldo/'], ['Soluciones', '/soluciones/'], ['FAQ', '/#faq'], ['Reseñas', '/#resenas'], ['Contacto', '/#contacto']];
   return `  <header class="header" id="siteHeader">
     <div class="header__shell">
       <div class="header__inner">
@@ -195,7 +195,7 @@ ${SERVICIOS.map(s => '            <li><a href="/servicios/' + s.slug + '/">' + e
           <h3>Empresa</h3>
           <ul>
             <li><a href="/#nosotros">Nosotros</a></li>
-            <li><a href="/#fundador">Fundador</a></li>
+            <li><a href="/#fundador">Fundadores</a></li>
             <li><a href="/tips/">Tips</a></li>
             <li><a href="/#apps">Aplicativos</a></li>
             <li><a href="/apps/saldo/">App Saldo</a></li>
@@ -871,6 +871,7 @@ ${crumbs([['Inicio', '/'], ['Soluciones', '/soluciones/'], [s.h1, null]])}
 ${s.intro.map(t => '        <p class="svc-hero__lead">' + esc(t) + '</p>').join('\n')}
         <div class="svc-hero__actions">
           <a class="btn btn--accent btn--lg" href="${wa('Hola, me interesa KioskCast para las pantallas de mi negocio')}" target="_blank" rel="noopener">${hic('h-chat-bubble-left-right')} Pedir por WhatsApp</a>
+          <a class="btn btn--ghost btn--lg" href="${esc(s.descargas.url)}" target="_blank" rel="noopener">${hic('h-folder')} Descargar KioskCast</a>
           <a class="btn btn--ghost btn--lg" href="${s.servicioUrl}">Ver el servicio de implementación</a>
         </div>
         <ul class="svc-facts">
@@ -907,6 +908,18 @@ ${s.sintomas.map(x => '          <article class="svc-symptom"><h3>' + esc(x.q) +
         <div class="sol-parts">
 ${s.partes.map(p => '          <article class="sol-part"><span class="sol-part__icon" aria-hidden="true">' + hic(p.icon) + '</span><h3>' + esc(p.t) + '</h3><p>' + esc(p.d) + '</p></article>').join('\n')}
         </div>
+      </section>
+
+      <section class="svc-block">
+        <h2 class="section-title section-title--left">Descargas</h2>
+        <p class="tip-prose">${esc(s.descargas.intro)}</p>
+        <ul class="sol-downloads">
+${s.descargas.archivos.map(a => '          <li><span class="sol-downloads__icon" aria-hidden="true">' + hic(a.icon) + '</span><div class="sol-downloads__body"><h3>' + esc(a.t) + '</h3><p class="sol-downloads__meta">' + esc(a.meta) + '</p><p class="sol-downloads__d">' + esc(a.d) + '</p></div></li>').join('\n')}
+        </ul>
+        <div class="sol-downloads__cta">
+          <a class="btn btn--accent btn--lg" href="${esc(s.descargas.url)}" target="_blank" rel="noopener">${hic('h-folder')} ${esc(s.descargas.cta)}</a>
+        </div>
+        <p class="tip-prose sol-downloads__nota">${esc(s.descargas.nota)}</p>
       </section>
 
       <section class="svc-block">

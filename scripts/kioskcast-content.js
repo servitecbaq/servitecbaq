@@ -87,8 +87,20 @@ module.exports = {
 
   avisoCapturas: 'Las cuatro imágenes corresponden al panel de KioskCast con datos de ejemplo: no son instalaciones de clientes. Las IPs pertenecen a la reserva 192.0.2.0/24, destinada a documentación y ajena a cualquier red real.',
 
+  descargas: {
+    url: 'https://drive.google.com/drive/folders/11myh-gjrJqMo6c8hsKU5Z25_ELr3dlQP?usp=sharing',
+    cta: 'Abrir carpeta de descargas',
+    intro: 'El software se entrega en dos piezas: el instalador del hub para Windows y la aplicación que se instala en cada televisor. Cada archivo publicado se identifica con su versión y, en el caso del instalador, con su huella SHA-256 dentro del archivo de verificación incluido en la carpeta.',
+    archivos: [
+      { icon: 'h-computer-desktop', t: 'Instalador del hub (Windows)', meta: 'KioskCast-Setup.exe · 26,4 MB · versión 2.17.0', d: 'Instala el hub como servicio de Windows: panel web, API REST, WebSocket y descubrimiento por UDP en los puertos 8421 y 8422.' },
+      { icon: 'h-device-phone-mobile', t: 'Aplicación del televisor (APK)', meta: 'kioskcast-tv-2.17-release.apk · 4,4 MB · Android 8.0 o superior', d: 'Se instala en cada televisor Android: reproduce en bucle, mantiene la caché local y se conecta al hub mediante WebSocket.' }
+    ],
+    nota: 'La descarga no reemplaza la implementación: revisar el local, fijar el modo kiosco en cada televisor y capacitar al personal sigue a cargo de Servitecbaq en Barranquilla, Soledad y Puerto Colombia.'
+  },
+
   ficha: [
     ['Versión publicada del APK', '2.17 (code 21)'],
+    ['Versión publicada del hub', '2.17.0 (instalador de Windows)'],
     ['Android mínimo', '8.0 (API 26)'],
     ['Puertos', '8421 para API y panel · 8422/UDP para el descubrimiento'],
     ['Capacidad de la API', '26 endpoints REST y canal WebSocket'],
@@ -96,7 +108,7 @@ module.exports = {
     ['Archivo máximo por subida', '2 GB'],
     ['Requisitos del hub', 'Node.js 18 o superior, en el mismo equipo que la red del local'],
     ['Idioma del panel y de la aplicación', 'Español'],
-    ['Distribución', 'Entrega directa: instalación y alta de las pantallas a cargo de Servitecbaq'],
+    ['Distribución', 'Descarga pública del instalador y de la APK · instalación y alta de las pantallas a cargo de Servitecbaq'],
     ['Zona de implementación', 'Barranquilla, Soledad y Puerto Colombia'],
     ['Autor', 'Servitecbaq, Barranquilla']
   ],
