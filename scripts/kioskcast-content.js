@@ -4,7 +4,9 @@
    2026-11-11: hub/server.js, hub/public/index.html, tv-app (build.gradle.kts y
    las fuentes bajo com.servitecbaq.kioskcast), installer/installer.iss y
    docs/manual-de-operacion.md. Lo que no está en el código no se publica: nada
-   de planificador de calendario, nada de nube, nada de tienda de apps.
+   de planificador de calendario y nada de nube. La distribución cambió el
+   2026-12-05: el instalador y la APK se bajan de la carpeta pública enlazada en
+   `descargas`, y los textos tienen que decir descarga pública, no entrega directa.
 
    Las capturas se generan con kioskcast-video/capturar-demo.js, que abre el panel
    real y le sustituye las respuestas de la API por datos de ejemplo: en las
@@ -123,7 +125,7 @@ module.exports = {
   noHace: [
     'No incluye programación por franja horaria ni calendario: se emite la lista seleccionada, no una parrilla que se active automáticamente según la hora.',
     'No opera a través de internet ni con cuentas remotas: el hub reside en la red local del establecimiento, lo que garantiza independencia del proveedor de internet.',
-    'No está en Google Play. Se instala directamente en el televisor y la instalación la realiza Servitecbaq.',
+    'No está en Google Play: el instalador y la APK se descargan de la carpeta pública que enlaza esta página, en la sección Descargas. Bajarlos por su cuenta no sustituye la configuración en sitio, que es donde el modo kiosco y los permisos se resuelven para cada modelo de televisor.',
     'La emisión superpuesta requiere el permiso del sistema para mostrarse sobre otras aplicaciones; sin ese permiso, el audio se reproduce pero la imagen no se visualiza.',
     'El inicio automático al encender el televisor depende del firmware del equipo: algunos modelos no permiten asignar una aplicación como lanzador, situación que se resuelve en sitio o se descarta durante el levantamiento.',
     'No es un muro de video por regiones: cada pantalla muestra un contenido a la vez, no varias ventanas simultáneas con información y noticias.'
@@ -132,7 +134,8 @@ module.exports = {
   faq: [
     { q: '¿Necesita internet?', a: 'No para emitir. El hub y las pantallas se comunican dentro de la red local, y cada televisor conserva en caché el último contenido recibido: si falla el internet, la pantalla continúa con su bucle.' },
     { q: '¿Sirve con el televisor que ya tengo?', a: 'En la mayoría de los casos, si es un Android TV con Android 8.0 o superior. Los equipos que no ejecutan Android no son compatibles, y los modelos cuyo firmware no permite fijar el modo kiosco se identifican durante la revisión previa.' },
-    { q: '¿Por qué no está en Google Play?', a: 'Porque no es una aplicación de consumo: funciona vinculada a un hub instalado en el local, con su dirección y sus permisos definidos. Publicarla en la tienda no aportaría valor y exigiría un proceso de revisión en cada actualización.' },
+    { q: '¿Por qué no está en Google Play?', a: 'Porque no es una aplicación de consumo: funciona vinculada a un hub instalado en la red del local, con sus puertos y sus permisos definidos. Publicarla en la tienda no aportaría nada y exigiría un proceso de revisión en cada actualización. La distribución directa —la carpeta de descargas de esta página— cubre ese mismo objetivo sin intermediarios.' },
+    { q: '¿Puedo instalarlo yo mismo con la descarga?', a: 'Sí: el instalador del hub y la APK del televisor están en la carpeta pública de descargas, identificados cada uno con su versión. Lo que la descarga no resuelve es la parte física: abrir el modo kiosco y conceder el permiso de superposición en cada televisor, ajustar el firmware del equipo y dejar al personal operando el panel, que es donde el trabajo se vuelve distinto según el modelo de TV.' },
     { q: '¿Cuántas pantallas admite un hub?', a: 'El límite lo determina la red, no el software: cada pantalla mantiene una conexión con el hub y emite en paralelo. Un solo hub es suficiente para un local con decenas de televisores; una cadena con sedes en distintas ciudades requiere un hub por sede.' },
     { q: '¿Dónde se instala KioskCast?', a: 'En Barranquilla, Soledad y Puerto Colombia. La implementación es presencial: revisamos el local, instalamos el hub dentro de su red, configuramos cada televisor y capacitamos al personal que operará el panel.' },
     { q: '¿Quién es el dueño del software?', a: 'Servitecbaq. El código del hub, del panel y de la aplicación del televisor es de desarrollo propio, y la implementación se contrata directamente con nosotros: sin suscripciones de terceros ni intermediarios.' },
