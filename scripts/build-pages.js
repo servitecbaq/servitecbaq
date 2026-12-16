@@ -176,6 +176,10 @@ ${nav.map(([t, h]) => '          <a href="' + h + '">' + t + '</a>').join('\n')}
   </header>`;
 }
 
+/* El footer enlaza /us/ desde la columna de contacto: sin ese enlace la pagina en
+   ingles solo se descubre por el sitemap y por el panel del inicio, tarda en
+   indexarse y no recibe equity interno. La etiqueta va en español porque el footer
+   es español; /us/ no se enlaza desde el menu para no romper su exclusividad. */
 function footer() {
   return `  <footer class="footer">
     <div class="container">
@@ -212,6 +216,7 @@ ${SERVICIOS.map(s => '            <li><a href="/servicios/' + s.slug + '/">' + e
             <li><a href="mailto:${NEG.email}">${esc(NEG.email)}</a></li>
             <li>Barranquilla, Colombia</li>
             <li>Lun–Sáb · 9:00–17:00</li>
+            <li><a href="/us/">Clientes en EE. UU. (en inglés)</a></li>
           </ul>
         </div>
       </div>
@@ -1084,6 +1089,7 @@ function validarUs() {
   if (!US.faq || US.faq.length < 5) warnings.push('us: «faq» debe tener al menos 5 preguntas');
   if (!US.fuera || US.fuera.filas.length < 3) warnings.push('us: «fuera» debe declarar al menos 3 limitaciones');
   if (!US.zona || US.zona.filas.length !== 4) warnings.push('us: «zona» debe listar las 4 zonas de EE. UU.');
+  if (!fs.existsSync(path.join(ROOT, US.ogImage))) warnings.push('us: la imagen OG «' + US.ogImage + '» no existe en el repo');
 
   const sprite = fs.readFileSync(path.join(ROOT, 'img', 'heroicons.svg'), 'utf8');
   const ids = new Set((sprite.match(/id="([^"]+)"/g) || []).map(m => m.slice(4, -1)));
@@ -1345,7 +1351,8 @@ function usPage() {
 <html lang="${US.lang}" data-theme="light">
 <head>
 ${headBase({
-    title: US.title, meta: US.meta, h1: US.h1, url: urlUs, ld: usLd(), ogLocale: 'en_US'
+    title: US.title, meta: US.meta, h1: US.h1, url: urlUs, ld: usLd(),
+    ogLocale: 'en_US', ogImage: NEG.url + US.ogImage
   })}
 </head>
 <body class="svc-page-body">

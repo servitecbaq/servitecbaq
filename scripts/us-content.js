@@ -23,6 +23,11 @@ module.exports = {
   h1: 'Remote IT and Microsoft 365 administration for U.S. teams',
   meta: 'User and license administration, email backup and endpoint monitoring for U.S. businesses. Delivered remotely, entirely in writing, no calls. Servitecbaq.',
 
+  /* Vista previa en ingles: og-marca.jpg dice «Soporte técnico a domicilio» y
+     «Barranquilla», asi que compartir /us/ en LinkedIn o correo salia en espanol.
+     Se renderiza con og-us/render.cjs (fuera del repo) a 1200x630. */
+  ogImage: '/img/og-us.jpg',
+
   intro: [
     'Servitecbaq is an IT firm based in Barranquilla, Colombia. We administer the parts of a Microsoft 365 tenant that a small team never has time for: the accounts, the licenses, the groups, the backups and the endpoints — as a remote service for businesses in the United States.',
     'Everything runs in writing. You open a request by WhatsApp or email, we work inside your tenant under a role you granted and can revoke, and every change comes back as a written record. No calls, no meetings to schedule, no waiting for a technician to dial in.'
