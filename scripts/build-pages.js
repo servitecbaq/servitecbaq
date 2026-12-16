@@ -1110,7 +1110,6 @@ function usLd() {
       serviceType: 'Remote IT administration and support',
       description: US.meta,
       url: urlUs,
-      inLanguage: 'en',
       provider: {
         '@type': 'Organization',
         name: NEG.nombre,
@@ -1126,7 +1125,10 @@ function usLd() {
         serviceUrl: waUs(US.cta.waText),
         availableLanguage: ['en', 'es']
       },
-      hoursOfOperation: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '17:00', timeZone: 'America/Bogota' }
+      /* Sin «timeZone» en el horario: OpeningHoursSpecification solo admite
+         dayOfWeek/opens/closes/validFrom/validThrough, y esa propiedad de mas la
+         marca Google. La zona (UTC−5) va en los datos visibles del hero. */
+      hoursOfOperation: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '17:00' }
     },
     {
       '@context': 'https://schema.org',
