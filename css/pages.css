@@ -1,6 +1,6 @@
 /* ============================================
    PAGES.CSS — componentes de las páginas generadas
-   Solo se enlaza desde /servicios/, /tips/, /apps/ y /soluciones/. Los tokens (--bg, --fg, --brand, --s-*,
+   Solo se enlaza desde /servicios/, /tips/, /apps/, /soluciones/ y /us/. Los tokens (--bg, --fg, --brand, --s-*,
    --tx-*) vienen de styles.css, así que el tema claro/oscuro funciona solo.
    ============================================ */
 
@@ -322,4 +322,61 @@
   .kit-pal__contraste { grid-column: 1 / -1; text-align: left; }
   .kit-pngs__fila { grid-template-columns: 48px 1fr; }
   .kit-pngs__fila .kit-card__dl { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* ============================================
+   /us/ — oferta remota para clientes en EE. UU.
+   ============================================ */
+
+/* Tarjeta de servicio: el entregable va listado, no en parrafos. */
+.us-svc { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); margin-top: var(--s-6); }
+.us-svc__card {
+  display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-6);
+  background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+}
+.us-svc__icon { color: var(--accent-ink); font-size: 24px; }
+.us-svc__icon .hic { width: 1em; height: 1em; }
+.us-svc h3 { margin: 0; font-size: var(--tx-base); font-weight: 700; letter-spacing: -0.01em; }
+.us-svc__d { margin: 0; font-size: var(--tx-sm); line-height: 1.6; color: var(--fg-muted); }
+.us-svc ul { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; gap: var(--s-2); font-size: var(--tx-sm); line-height: 1.5; }
+.us-svc ul li::before { content: '·'; margin-right: var(--s-2); color: var(--accent-ink); font-weight: 700; }
+
+/* Las zonas horarias son datos: se leen como tabla, no como texto corrido. */
+.us-zonas {
+  list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden;
+}
+.us-zonas__fila {
+  display: grid; grid-template-columns: 150px 210px 1fr; gap: var(--s-4);
+  padding: var(--s-4) var(--s-5); background: var(--bg-elev); align-items: center;
+}
+.us-zonas__z { font-family: var(--font-mono); font-size: var(--tx-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); }
+.us-zonas__hora { font-size: var(--tx-sm); font-weight: 700; }
+.us-zonas__n { font-size: var(--tx-sm); line-height: 1.6; color: var(--fg-muted); }
+/* En oscuro --brand es claro sobre la tarjeta: la zona se pinta con --fg-muted. */
+[data-theme="dark"] .us-zonas__z { color: var(--fg-muted); }
+
+/* Muro de /us/: el contenido sigue en el documento para que el buscador lo
+   lea; la puerta es de experiencia, no de acceso (lo dice js/us-gate.js). */
+.us-muro { display: none; }
+html.us-blocked .us-content { display: none; }
+html.us-blocked .us-muro { display: block; }
+.us-muro__panel {
+  max-width: 68ch; margin: var(--s-6) 0 var(--s-12); padding: var(--s-8);
+  background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-2);
+}
+.us-muro__badge {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: var(--s-4);
+  font-family: var(--font-mono); font-size: var(--tx-xs); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent-ink); background: var(--brand-soft);
+  border: 1px solid var(--line); border-radius: var(--r-pill); padding: var(--s-1) var(--s-3);
+}
+.us-muro h2 { margin: 0 0 var(--s-4); font-size: var(--tx-xl); letter-spacing: -0.02em; }
+.us-muro p { margin: 0 0 var(--s-4); font-size: var(--tx-base); line-height: 1.7; color: var(--fg-muted); }
+.us-muro__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+p.us-muro__nota { margin: var(--s-5) 0 0; font-size: var(--tx-sm); color: var(--fg-faint); line-height: 1.6; }
+@media (max-width: 760px) {
+  .us-zonas__fila { grid-template-columns: 1fr; gap: var(--s-1); }
 }

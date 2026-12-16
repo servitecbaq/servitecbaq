@@ -61,6 +61,30 @@
        una regeneracion del CSS critico no la borre. */
     html.css-pending { overflow: hidden; scrollbar-gutter: stable; }
     html.css-pending body { position: fixed; top: 0; left: 0; width: 100%; }
+
+    /* Panel de entrada para quien conecta desde EE. UU. js/us-gate.js lo inyecta;
+       vive aqui y no en pages.css porque el inicio no enlaza ese archivo. */
+    .sbq-us {
+      position: fixed; inset: 0; z-index: 10000;
+      display: grid; place-items: center; padding: var(--s-5);
+      background: rgba(10, 21, 34, .74); backdrop-filter: blur(6px);
+    }
+    html.sbq-us-on { overflow: hidden; }
+    .sbq-us__panel {
+      width: 100%; max-width: 640px; padding: var(--s-8);
+      background: var(--bg-elev); color: var(--fg);
+      border: 1px solid var(--line); border-radius: var(--r-lg);
+      box-shadow: var(--shadow-4);
+    }
+    .sbq-us__k {
+      display: block; margin-bottom: var(--s-4);
+      font-family: var(--font-mono); font-size: var(--tx-xs);
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink);
+    }
+    .sbq-us__panel h2 { margin: 0 0 var(--s-4); font-size: var(--tx-lg); line-height: 1.3; letter-spacing: -0.02em; }
+    .sbq-us__d { margin: 0; font-size: var(--tx-sm); line-height: 1.7; color: var(--fg-muted); }
+    .sbq-us__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+    @media (max-width: 560px) { .sbq-us__panel { padding: var(--s-6); } .sbq-us__actions .btn { width: 100%; justify-content: center; } }
   </style>
   <script>
     (function () {
@@ -1147,5 +1171,6 @@
     </div>
   </div>
 
+  <script src="/js/us-gate.js" defer></script>
 </body>
 </html>

@@ -65,8 +65,10 @@ const urlDe = s => NEG.url + '/servicios/' + s.slug + '/';
 const wa = txt => 'https://wa.me/' + NEG.whatsapp + '?text=' + encodeURIComponent(txt);
 
 /* ogType: solo los tips son articles. Una pagina de servicio anunciada como article
-   contradice al tipo Service del JSON-LD de esa misma pagina. */
-function headBase({ title, meta, h1, url, ld, ogType = 'website', ogImage = NEG.ogImage }) {
+   contradice al tipo Service del JSON-LD de esa misma pagina.
+   ogLocale cambia solo en /us/, que es la pagina en ingles; sin hreflang entre /
+   y /us/ porque no son traducciones la una de la otra, son ofertas distintas. */
+function headBase({ title, meta, h1, url, ld, ogType = 'website', ogImage = NEG.ogImage, ogLocale = 'es_CO' }) {
   return `  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Mismo arranque de tema que index.html: data-theme="light" es solo el valor previo. -->
@@ -83,7 +85,7 @@ function headBase({ title, meta, h1, url, ld, ogType = 'website', ogImage = NEG.
   <meta property="og:description" content="${esc(meta)}">
   <meta property="og:type" content="${ogType}">
   <meta property="og:url" content="${url}">
-  <meta property="og:locale" content="es_CO">
+  <meta property="og:locale" content="${ogLocale}">
   <meta property="og:site_name" content="${esc(NEG.nombre)}">
   <meta property="og:image" content="${ogImage}">
   <meta property="og:image:width" content="1200">
@@ -1050,10 +1052,317 @@ ${footer()}
 `;
 }
 
+/* ============================================
+   US — /us/, la oferta remota para clientes en Estados Unidos
+   Pagina en ingles generada desde scripts/us-content.js. La puerta por pais no
+   vive aqui: js/us-gate.js la decide en el navegador y el HTML se publica
+   completo (contenido + muro), asi un buscador lee la pagina y quien entra desde
+   otro pais ve el muro con regreso al espanol.
+   ============================================ */
+const US = require('./us-content.js');
+const urlUs = NEG.url + '/' + US.slug + '/';
+const waUs = txt => 'https://wa.me/' + NEG.whatsapp + '?text=' + encodeURIComponent(txt);
+
+/* Ruta interna del bloque «explore»: tiene que existir el index o el ancla. */
+function existeRutaInterna(href) {
+  const [p, ancla] = href.split('#');
+  if (ancla) {
+    const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    return new RegExp('id="' + ancla + '"').test(home);
+  }
+  if (p === '/' || p === '') return fs.existsSync(path.join(ROOT, 'index.html'));
+  return fs.existsSync(path.join(ROOT, p.replace(/\/+$/, ''), 'index.html'));
+}
+
+function validarUs() {
+  if (US.title.length > 65) warnings.push('us: title de ' + US.title.length + ' caracteres (max 65)');
+  if (US.meta.length > 165) warnings.push('us: meta description de ' + US.meta.length + ' caracteres (max 165)');
+  if (US.h1.length > 65) warnings.push('us: h1 de ' + US.h1.length + ' caracteres (max 65)');
+  if (!US.intro || US.intro.length !== 2) warnings.push('us: «intro» debe tener 2 parrafos');
+  if (!US.servicios || US.servicios.length !== 4) warnings.push('us: «servicios» debe tener 4 lanes');
+  if (!US.pasos || US.pasos.length !== 4) warnings.push('us: «pasos» debe tener 4 entradas');
+  if (!US.faq || US.faq.length < 5) warnings.push('us: «faq» debe tener al menos 5 preguntas');
+  if (!US.fuera || US.fuera.filas.length < 3) warnings.push('us: «fuera» debe declarar al menos 3 limitaciones');
+  if (!US.zona || US.zona.filas.length !== 4) warnings.push('us: «zona» debe listar las 4 zonas de EE. UU.');
+
+  const sprite = fs.readFileSync(path.join(ROOT, 'img', 'heroicons.svg'), 'utf8');
+  const ids = new Set((sprite.match(/id="([^"]+)"/g) || []).map(m => m.slice(4, -1)));
+  US.servicios.forEach(s => { if (!ids.has(s.icon)) warnings.push('us: icono «' + s.icon + '» no existe en el sprite'); });
+  US.comunicacion.filas.forEach(f => { if (!ids.has(f[0])) warnings.push('us: icono «' + f[0] + '» no existe en el sprite'); });
+
+  US.explorar.links.forEach(([t, href]) => {
+    if (href.charAt(0) !== '/') { warnings.push('us: «' + t + '» no es una ruta interna'); return; }
+    if (!existeRutaInterna(href)) warnings.push('us: «' + t + '» apunta a ' + href + ', que no resuelve');
+  });
+  US.nav.forEach(([t, href]) => {
+    if (href.charAt(0) !== '#') return;
+    const body = usMain(US);
+    if (!new RegExp('id="' + href.slice(1) + '"').test(body)) warnings.push('us: el enlace de menu «' + t + '» no tiene seccion ' + href);
+  });
+}
+
+function usLd() {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: US.h1,
+      serviceType: 'Remote IT administration and support',
+      description: US.meta,
+      url: urlUs,
+      inLanguage: 'en',
+      provider: {
+        '@type': 'Organization',
+        name: NEG.nombre,
+        url: NEG.url + '/',
+        email: NEG.email
+        /* Sin «telephone»: el servicio se presta por escrito y publicar un telefono
+           invite a llamar, que es justo lo que esta pagina descarta. */
+      },
+      areaServed: [{ '@type': 'Country', name: 'United States' }],
+      availableLanguage: ['English', 'Spanish'],
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        serviceUrl: waUs(US.cta.waText),
+        availableLanguage: ['en', 'es']
+      },
+      hoursOfOperation: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '17:00', timeZone: 'America/Bogota' }
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: NEG.url + '/' },
+        { '@type': 'ListItem', position: 2, name: 'U.S. remote services', item: urlUs }
+      ]
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: US.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+    }
+  ];
+}
+
+/* Header en ingles: mismo esqueleto y mismos ids que header(), para que
+   app-core.js (tema y menu) funcione sin variacion. */
+function usHeader() {
+  return `  <header class="header" id="siteHeader">
+    <div class="header__shell">
+      <div class="header__inner">
+        <a href="/" class="logo" aria-label="${esc(NEG.nombre)} home">
+          <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 208 208" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor"><polygon points="8,70 128,10 164,28 60,80 96,98 96,134 8,90"/><polygon points="200,138 80,198 44,180 148,128 112,110 112,74 200,118"/></g></svg></span>
+          <span class="logo__text">SERVITEC<span class="logo__text-accent">BAQ</span></span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Main navigation">
+${US.nav.map(([t, h]) => '          <a href="' + h + '"' + (h === '/' ? ' data-us-escape' : '') + '>' + esc(t) + '</a>').join('\n')}
+        </nav>
+        <div class="header__actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Change theme">
+            <span class="theme-icon-light" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></span>
+            <span class="theme-icon-dark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></span>
+          </button>
+          <a href="${waUs(US.cta.waText)}" class="btn btn--accent btn--sm header__cta" target="_blank" rel="noopener">
+            Chat with us
+          </a>
+          <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">${hic('h-bars-3')}</button>
+        </div>
+      </div>
+    </div>
+  </header>`;
+}
+
+/* Footer en ingles. Las columnas «Company» y «Contact» llevan al sitio en
+   espanol: el visitante de EE. UU. puede recorrerlo. */
+function usFooter() {
+  return `  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-col--brand">
+          <a href="/" class="logo" aria-label="Servitecbaq">
+            <img class="footer-mark" src="/img/isotype-reverse.svg" alt="" width="56" height="56">
+            <span class="logo__text">SERVITEC<span class="logo__text-accent">BAQ</span></span>
+          </a>
+          <p class="footer-col__desc">Remote Microsoft 365, backup and endpoint administration for U.S. businesses. An IT firm based in Barranquilla, Colombia, working in writing.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Services</h3>
+          <ul>
+${US.servicios.map(s => '            <li><a href="#servicios">' + esc(s.t) + '</a></li>').join('\n')}
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Spanish site</h3>
+          <ul>
+${US.explorar.links.map(([t, h]) => '            <li><a href="' + h + '"' + (h === '/' ? ' data-us-escape' : '') + '>' + esc(t.split('·')[0].trim()) + '</a></li>').join('\n')}
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="${waUs(US.cta.waText)}" target="_blank" rel="noopener">WhatsApp chat</a></li>
+            <li><a href="mailto:${NEG.email}">${esc(NEG.email)}</a></li>
+            <li>Barranquilla, Colombia</li>
+            <li>Mon–Sat · 9:00–17:00 UTC−5</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 servitecbaq · All rights reserved</p>
+      </div>
+    </div>
+  </footer>`;
+}
+
+function usMain(u) {
+  return `  <main id="main" class="svc-page">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/" data-us-escape>Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/">Spanish site</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">U.S. remote services</li>
+        </ol>
+      </nav>
+
+      <div class="us-content">
+      <header class="svc-hero">
+        <span class="section-kicker">${hic('h-globe-alt')} ${esc(u.kicker)}</span>
+        <h1 class="section-title section-title--left">${esc(u.h1)}</h1>
+${u.intro.map(t => '        <p class="svc-hero__lead">' + esc(t) + '</p>').join('\n')}
+        <div class="svc-hero__actions">
+          <a class="btn btn--accent btn--lg" href="${waUs(u.cta.waText)}" target="_blank" rel="noopener">${hic('h-chat-bubble-left-right')} ${esc(u.cta.waLabel)}</a>
+          <a class="btn btn--ghost btn--lg" href="mailto:${NEG.email}?subject=${encodeURIComponent(u.cta.mailSubject)}">${hic('h-envelope')} ${esc(u.cta.mailLabel)}</a>
+        </div>
+        <ul class="svc-facts">
+${u.facts.map(([k, v]) => '          <li><span class="svc-facts__k">' + esc(k) + '</span>' + esc(v) + '</li>').join('\n')}
+        </ul>
+      </header>
+
+      <section class="svc-block" id="servicios">
+        <h2 class="section-title section-title--left">What we administer remotely</h2>
+        <p class="svc-block__lead">${esc(u.serviciosIntro)}</p>
+        <div class="us-svc">
+${u.servicios.map(s => `          <article class="us-svc__card"><span class="us-svc__icon" aria-hidden="true">${hic(s.icon)}</span><h3>${esc(s.t)}</h3><p class="us-svc__d">${esc(s.d)}</p><ul>
+${s.items.map(i => '            <li>' + esc(i) + '</li>').join('\n')}
+          </ul></article>`).join('\n')}
+        </div>
+      </section>
+
+      <section class="svc-block" id="comunicacion">
+        <h2 class="section-title section-title--left">${esc(u.comunicacion.title)}</h2>
+        <p class="svc-block__lead">${esc(u.comunicacion.intro)}</p>
+        <div class="sol-parts">
+${u.comunicacion.filas.map(([ic, t, d]) => '          <article class="sol-part"><span class="sol-part__icon" aria-hidden="true">' + hic(ic) + '</span><h3>' + esc(t) + '</h3><p>' + esc(d) + '</p></article>').join('\n')}
+        </div>
+      </section>
+
+      <section class="svc-block" id="zona">
+        <h2 class="section-title section-title--left">${esc(u.zona.title)}</h2>
+        <p class="svc-block__lead">${esc(u.zona.intro)}</p>
+        <ul class="us-zonas">
+${u.zona.filas.map(([z, h, n]) => '          <li class="us-zonas__fila"><span class="us-zonas__z">' + esc(z) + '</span><span class="us-zonas__hora">' + esc(h) + '</span><span class="us-zonas__n">' + esc(n) + '</span></li>').join('\n')}
+        </ul>
+        <p class="tip-prose">${esc(u.zona.nota)}</p>
+      </section>
+
+      <section class="svc-block" id="pasos">
+        <h2 class="section-title section-title--left">From first message to steady state</h2>
+        <ol class="svc-steps">
+${u.pasos.map((x, i) => '          <li><span class="svc-steps__n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><div><h3>' + esc(x.t) + '</h3><p>' + esc(x.d) + '</p></div></li>').join('\n')}
+        </ol>
+      </section>
+
+      <section class="svc-block">
+        <h2 class="section-title section-title--left">Company profile</h2>
+        <ul class="svc-facts svc-facts--sol">
+${u.ficha.map(([k, v]) => '          <li><span class="svc-facts__k">' + esc(k) + '</span>' + esc(v) + '</li>').join('\n')}
+        </ul>
+      </section>
+
+      <section class="svc-block" id="fuera">
+        <h2 class="section-title section-title--left">${esc(u.fuera.title)}</h2>
+        <p class="tip-prose">Published on purpose: these are the limits of the service as it runs today, so nobody signs up expecting something else.</p>
+        <ul class="svc-includes sol-notyet">
+${u.fuera.filas.map(i => '          <li>' + esc(i) + '</li>').join('\n')}
+        </ul>
+      </section>
+
+      <section class="svc-block" id="faq">
+        <div class="faq-split">
+          <div class="faq-split__head">
+            <span class="section-kicker">${hic('h-question-mark-circle')} Frequently asked</span>
+            <h2 class="section-title section-title--left">Questions about the remote service</h2>
+            <a class="btn btn--accent" href="${waUs('Hi Servitecbaq, I have a question about your remote IT services in the United States.')}" target="_blank" rel="noopener">${hic('h-chat-bubble-left-right')} Ask us directly</a>
+          </div>
+          <div class="faq-list">
+${u.faq.map(f => '            <details class="faq-item"><summary><span>' + esc(f.q) + '</span><span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer">' + esc(f.a) + '</div></details>').join('\n')}
+          </div>
+        </div>
+      </section>
+
+      <section class="svc-block">
+        <h2 class="section-title section-title--left">${esc(u.explorar.title)}</h2>
+        <p class="svc-block__lead">${esc(u.explorar.intro)}</p>
+        <div class="svc-related">
+${u.explorar.links.map(([t, h]) => '          <a class="svc-related__card" href="' + h + '"' + (h === '/' ? ' data-us-escape' : '') + '><span class="svc-related__icon" aria-hidden="true">' + hic('h-globe-alt') + '</span><span class="svc-related__label">' + esc(t) + '</span></a>').join('\n')}
+        </div>
+      </section>
+
+      <section class="svc-cta">
+        <div class="svc-cta__panel">
+        <h2 class="section-title">${esc(u.ctaFinal.title)}</h2>
+        <p class="svc-cta__text">${esc(u.ctaFinal.text)}</p>
+        <a class="btn btn--accent btn--lg" href="${waUs(u.ctaFinal.waText)}" target="_blank" rel="noopener">${hic('h-chat-bubble-left-right')} ${esc(u.cta.waLabel)}</a>
+        <a class="btn btn--ghost btn--lg" href="mailto:${NEG.email}?subject=${encodeURIComponent(u.cta.mailSubject)}">${hic('h-envelope')} ${esc(NEG.email)}</a>
+        </div>
+      </section>
+      </div>
+
+      <div class="us-muro" role="region" aria-label="${esc(u.muro.t)}" hidden>
+        <div class="us-muro__panel">
+          <span class="us-muro__badge">${hic('h-map-pin')} ${esc(u.muro.badge)}</span>
+          <h2>${esc(u.muro.t)}</h2>
+          <p>${esc(u.muro.d)}</p>
+          <div class="us-muro__actions">
+            <a class="btn btn--accent btn--lg" href="${u.muro.a1Href}" data-us-escape>${hic('h-arrow-path')} ${esc(u.muro.a1)}</a>
+            <a class="btn btn--ghost btn--lg" href="mailto:${NEG.email}?subject=${encodeURIComponent(u.cta.mailSubject)}">${hic('h-envelope')} ${esc(u.muro.a2)}</a>
+          </div>
+          <p class="us-muro__nota">${esc(u.muro.nota)}</p>
+        </div>
+      </div>
+    </div>
+  </main>`;
+}
+
+function usPage() {
+  return `<!DOCTYPE html>
+<!-- Generado por scripts/build-pages.js a partir de scripts/us-content.js. No editar a mano. -->
+<html lang="${US.lang}" data-theme="light">
+<head>
+${headBase({
+    title: US.title, meta: US.meta, h1: US.h1, url: urlUs, ld: usLd(), ogLocale: 'en_US'
+  })}
+</head>
+<body class="svc-page-body">
+${usHeader()}
+
+${usMain(US)}
+
+${usFooter()}
+  <script src="/js/app-core.js" defer></script>
+  <script src="/js/us-gate.js" defer></script>
+</body>
+</html>
+`;
+}
+
 /* Las URLs del sitemap, en el orden en que se publican. */
 function urlsDelSitemap() {
   return [NEG.url + '/'].concat(SERVICIOS.map(urlDe), [NEG.url + '/tips/'], tipIdx.map(urlTip), [urlApp],
-    [NEG.url + '/soluciones/'], SOLUCIONES.map(urlSol), [NEG.url + '/marca/']);
+    [NEG.url + '/soluciones/'], SOLUCIONES.map(urlSol), [NEG.url + '/marca/'], [urlUs]);
 }
 
 function sitemap() {  // Fecha local del contenido: toISOString() trae la hora UTC, que en Colombia
@@ -1074,6 +1383,7 @@ validarEnlaces();
 validarTips();
 validarApp();
 validarSoluciones();
+validarUs();
 
 if (warnings.length) {
   console.log('Avisos:');
@@ -1119,5 +1429,9 @@ SOLUCIONES.forEach(s => {
 fs.mkdirSync(path.join(ROOT, 'soluciones'), { recursive: true });
 escribir(path.join(ROOT, 'soluciones', 'index.html'), solHub());
 
-console.log(escritas + ' paginas de servicio, ' + tipsEscritas + ' de tips, 1 de app y ' + SOLUCIONES.length +
-  ' de soluciones generadas; sitemap.xml reescrito (' + urlsDelSitemap().length + ' URLs).');
+const dirUs = path.join(ROOT, US.slug);
+fs.mkdirSync(dirUs, { recursive: true });
+escribir(path.join(dirUs, 'index.html'), usPage());
+
+console.log(escritas + ' paginas de servicio, ' + tipsEscritas + ' de tips, 1 de app, ' + SOLUCIONES.length +
+  ' de soluciones y 1 de EE. UU. generadas; sitemap.xml reescrito (' + urlsDelSitemap().length + ' URLs).');
