@@ -7,6 +7,11 @@
    de planificador de calendario y nada de nube. La distribución cambió el
    2026-12-05: el instalador y la APK se bajan de la carpeta pública enlazada en
    `descargas`, y los textos tienen que decir descarga pública, no entrega directa.
+   Las versiones y los contadores se volvieron a leer del repositorio del producto
+   el 2026-12-29: el último instalador publicado es 2.27.0, la APK 2.26 (code 28),
+   45 endpoints REST y 10 tablas SQLite. En origin/main ya hay hub 2.28 sin
+   instalador liberado, así que la ficha sigue anunciando 2.27.0 hasta que exista
+   el .exe correspondiente.
 
    Las capturas se generan con kioskcast-video/capturar-demo.js, que abre el panel
    real y le sustituye las respuestas de la API por datos de ejemplo: en las
@@ -14,6 +19,7 @@
 
 module.exports = {
   slug: 'kioskcast',
+  hubVersion: '2.27',
   kicker: 'Solución desarrollada por Servitecbaq',
   title: 'KioskCast: pantallas digitales en Barranquilla | Servitecbaq',
   h1: 'KioskCast, pantallas digitales en Barranquilla',
@@ -61,6 +67,7 @@ module.exports = {
     'Emisión superpuesta sobre lo que esté abierto en el televisor',
     'Control de volumen, pausa, detención y apertura de aplicaciones desde el panel',
     'Captura de lo que se muestra en cada pantalla para verificar sin desplazamiento',
+    'Montaje asistido de pantallas en la red local: el panel localiza el televisor, instala la aplicación, concede los permisos y la arranca',
     'Cuentas con rol administrador, permiso de gestión de contenido y control por pantalla',
     'Registro de comandos con usuario, hora y respuesta de cada pantalla'
   ],
@@ -69,7 +76,8 @@ module.exports = {
     { icon: 'h-device-phone-mobile', t: 'Aplicación del televisor', d: 'Android 8.0 o superior, escrita en Kotlin con Media3 ExoPlayer. Reproduce en bucle, mantiene la caché local y se conecta al hub mediante WebSocket.' },
     { icon: 'h-server', t: 'Hub de gestión', d: 'Node.js con API REST, WebSocket y descubrimiento por UDP. Almacena medios, listas y registro en SQLite. Se instala como servicio de Windows o con systemd en Linux y Raspberry Pi.' },
     { icon: 'h-computer-desktop', t: 'Panel web', d: 'Una sola página servida por el propio hub, sin CDNs ni dependencias externas. Desde allí se cargan los archivos, se conforman grupos y listas y se emite.' },
-    { icon: 'h-video-camera', t: 'Análisis y recodificación', d: 'Al cargar un video se analiza su ficha técnica y se determina si un televisor estándar lo decodifica. Cuando no, el hub lo recodifica a 1080p mediante ffmpeg.' }
+    { icon: 'h-video-camera', t: 'Análisis y recodificación', d: 'Al cargar un video se analiza su ficha técnica y se determina si un televisor estándar lo decodifica. Cuando no, el hub lo recodifica a 1080p mediante ffmpeg.' },
+    { icon: 'h-wrench-screwdriver', t: 'Montaje asistido de pantallas', d: 'En los televisores con modo de desarrollador activado, el propio panel localiza la pantalla en la red, instala la aplicación, concede los permisos y la arranca. Sin ese modo el montaje se hace por memoria USB, como siempre.' }
   ],
 
   capturas: [
@@ -94,19 +102,19 @@ module.exports = {
     cta: 'Abrir carpeta de descargas',
     intro: 'El software se entrega en dos piezas: el instalador del hub para Windows y la aplicación que se instala en cada televisor. Cada archivo publicado se identifica con su versión y, en el caso del instalador, con su huella SHA-256 dentro del archivo de verificación incluido en la carpeta.',
     archivos: [
-      { icon: 'h-computer-desktop', t: 'Instalador del hub (Windows)', meta: 'KioskCast-Setup.exe · 26,4 MB · versión 2.17.0', d: 'Instala el hub como servicio de Windows: panel web, API REST, WebSocket y descubrimiento por UDP en los puertos 8421 y 8422.' },
-      { icon: 'h-device-phone-mobile', t: 'Aplicación del televisor (APK)', meta: 'kioskcast-tv-2.17-release.apk · 4,4 MB · Android 8.0 o superior', d: 'Se instala en cada televisor Android: reproduce en bucle, mantiene la caché local y se conecta al hub mediante WebSocket.' }
+      { icon: 'h-computer-desktop', t: 'Instalador del hub (Windows)', meta: 'KioskCast-Setup.exe · 26,4 MB · versión 2.27.0', d: 'Instala el hub como servicio de Windows: panel web, API REST, WebSocket y descubrimiento por UDP en los puertos 8421 y 8422.' },
+      { icon: 'h-device-phone-mobile', t: 'Aplicación del televisor (APK)', meta: 'kioskcast-tv-2.26-release.apk · 4,4 MB · Android 8.0 o superior', d: 'Se instala en cada televisor Android: reproduce en bucle, mantiene la caché local y se conecta al hub mediante WebSocket.' }
     ],
     nota: 'La descarga no reemplaza la implementación: revisar el local, fijar el modo kiosco en cada televisor y capacitar al personal sigue a cargo de Servitecbaq en Barranquilla, Soledad y Puerto Colombia.'
   },
 
   ficha: [
-    ['Versión publicada del APK', '2.17 (code 21)'],
-    ['Versión publicada del hub', '2.17.0 (instalador de Windows)'],
+    ['Versión publicada del APK', '2.26 (code 28)'],
+    ['Versión publicada del hub', '2.27.0 (instalador de Windows)'],
     ['Android mínimo', '8.0 (API 26)'],
     ['Puertos', '8421 para API y panel · 8422/UDP para el descubrimiento'],
-    ['Capacidad de la API', '26 endpoints REST y canal WebSocket'],
-    ['Datos del hub', 'SQLite: 7 tablas entre pantallas, medios, listas, grupos, cuentas y registro'],
+    ['Capacidad de la API', '45 endpoints REST y canal WebSocket'],
+    ['Datos del hub', 'SQLite: 10 tablas entre pantallas, medios, listas, grupos, cuentas, montaje de pantallas y registro'],
     ['Archivo máximo por subida', '2 GB'],
     ['Requisitos del hub', 'Node.js 18 o superior, en el mismo equipo que la red del local'],
     ['Idioma del panel y de la aplicación', 'Español'],

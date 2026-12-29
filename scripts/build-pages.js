@@ -797,7 +797,7 @@ function solLd(s) {
       image: NEG.url + s.capturas[0].src,
       screenshot: s.capturas.map(c => NEG.url + c.src),
       featureList: s.capacidades,
-      softwareVersion: '2.17',
+      softwareVersion: s.hubVersion,
       developer: { '@type': 'Organization', name: NEG.nombre, url: NEG.url + '/' },
       publisher: { '@type': 'Organization', name: NEG.nombre, url: NEG.url + '/' }
     },
